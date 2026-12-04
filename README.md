@@ -3,6 +3,8 @@
 A one-page dashboard for an operations lead with ten minutes. It opens on the
 one question that matters: **is anything getting worse, and where do I start?**
 
+**Live:** https://usage-dashboard-50ac.onrender.com (free tier: the first load after it's been idle takes 30–60 s to wake up)
+
 ```bash
 npm start                # then open http://localhost:8000
 ```
