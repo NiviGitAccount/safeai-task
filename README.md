@@ -4,19 +4,19 @@ A one-page dashboard for an operations lead with ten minutes. It opens on the
 one question that matters: **is anything getting worse, and where do I start?**
 
 ```bash
-python3 server.py        # then open http://localhost:8000
+npm start                # then open http://localhost:8000
 ```
 
-Python 3.9+ and nothing else: no `pip install`, no build step. Use `PORT=9000 python3 server.py` to change the port.
+Node 20+ and nothing else: zero dependencies, so no `npm install` and no build step. Use `PORT=9000 npm start` to change the port.
 
 ```bash
-python3 -m unittest -v   # 17 tests: cleaning rules, summary logic, the real file, the API
+npm test                 # 17 tests (node:test): cleaning rules, summary logic, the real file, the API
 ```
 
 ### Deploy
 
 `render.yaml` is a Render Blueprint. In Render, choose **New → Blueprint**, pick this repo, then Apply.
-It starts `python3 server.py` on Render's `$PORT` and redeploys on every push to `main`.
+It runs `npm start` on Render's `$PORT` and redeploys on every push to `main`.
 
 ## What's on the page
 
@@ -47,7 +47,7 @@ shorter than 14 days, the window shrinks to half the range.
 
 ### What counts as "needs attention"
 
-These thresholds are at the top of `usage.py`:
+These thresholds are at the top of `src/usage.js`:
 - error rate up ≥ 1.5× **and** at least 0.5% now (so 0.01% → 0.02% doesn't page anyone)
 - p95 up ≥ 25%
 - spend per day up ≥ 25% (shown as "watch", not "alert")
@@ -77,21 +77,24 @@ real 10-day climb, so it stays.
 
 - **A bug I caught in my own code.** The first version compared week *totals* for cost, so
   web-gateway showed "+23% spend" only because its prior week was missing a day. Trends now
-  compare per-day averages, and there's a regression test for it (`test_a_missing_day_does_not_look_like_a_cost_change`).
-- `RealDatasetTests` pins down what's true of the supplied file: exactly these 6 issues,
+  compare per-day averages, and there's a regression test for it ("a missing day does not look like a cost change").
+- The "supplied dataset" tests pin down what's true of the supplied file: exactly these 6 issues,
   search is the only alert and it starts Oct 21, and payments-api isn't inflated. A change to the
   cleaning rules that shifts the headline will fail a test.
+- I wrote the first version in Python and then ported it to JavaScript. Before deleting the Python
+  version, I ran both servers side by side and diffed their JSON on 9 requests (filters, an empty
+  range, bad input). They matched exactly.
 - I checked the page in headless Chromium, unfiltered and with service, date and search filters
   combined, and saw no console errors.
 
 ## Layout
 
 ```
-server.py          HTTP server: /api/services, /api/summary, /api/issues, and the static page
-usage.py           load → clean (with issue log) → summarize. All logic lives here, no web code.
+src/server.js      HTTP server (node:http): /api/services, /api/summary, /api/issues, and the static page
+src/usage.js       load → clean (with issue log) → summarize. All logic lives here, no web code.
 static/index.html  The page: vanilla JS and hand-drawn SVG charts, no build step
 data/              The supplied dataset, unmodified
-tests/             unittest
+test/              node:test
 ```
 
 API: `GET /api/summary?service=search,ledger&from=2026-10-20&to=2026-10-30`. Bad dates,

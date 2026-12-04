@@ -1,0 +1,12 @@
+{
+  "name": "usage-dashboard",
+  "version": "1.0.0",
+  "description": "Service health dashboard: a small API and one page an operations lead can act on.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

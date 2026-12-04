@@ -1,13 +1,13 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
-# Render sets $PORT; server.py binds 0.0.0.0:$PORT. No dependencies to install.
+# Render sets $PORT; src/server.js binds 0.0.0.0:$PORT. No dependencies to install.
 services:
   - type: web
     name: usage-dashboard
-    runtime: python
+    runtime: node
     plan: free
     buildCommand: "true"
-    startCommand: python3 server.py
+    startCommand: npm start
     healthCheckPath: /api/services
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.7
+      - key: NODE_VERSION
+        value: "22"
