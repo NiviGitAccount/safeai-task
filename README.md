@@ -5,6 +5,8 @@ one question that matters: **is anything getting worse, and where do I start?**
 
 **Live:** https://usage-dashboard-50ac.onrender.com (free tier: the first load after it's been idle takes 30–60 s to wake up)
 
+![Dashboard on first open: search flagged as degrading since Oct 21, with KPIs, the services table, daily charts and data notes](docs/screenshot.png)
+
 ```bash
 npm start                # then open http://localhost:8000
 ```
