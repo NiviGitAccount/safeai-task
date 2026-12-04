@@ -13,6 +13,11 @@ Python 3.9+ and nothing else: no `pip install`, no build step. Use `PORT=9000 py
 python3 -m unittest -v   # 17 tests: cleaning rules, summary logic, the real file, the API
 ```
 
+### Deploy
+
+`render.yaml` is a Render Blueprint. In Render, choose **New → Blueprint**, pick this repo, then Apply.
+It starts `python3 server.py` on Render's `$PORT` and redeploys on every push to `main`.
+
 ## What's on the page
 
 From top to bottom, in the order you'd read it:
